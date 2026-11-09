@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import HomeQuoteBuilder from '../components/HomeQuoteBuilder'
 import { homeInquiryPath } from '../../shared/home-inquiry.js'
 import { ExperienceFaq, ExperienceStories } from '../components/ServiceExperience'
 import {
@@ -160,7 +161,7 @@ export default function ConnectedHomePage() {
             <p>Security cameras, smart entry, alarm sensors, lighting, climate, garage control, and optional whole-home audio — professionally designed, installed, and configured for your home.</p>
             <div className='az-hero-actions'>
               <Link to={homeInquiryPath()} className='button button-primary'>Request a Free Home Consultation</Link>
-              <a href='#packages' className='button button-secondary'>Packages &amp; Prices</a>
+              <a href='#build-your-quote' className='button button-secondary'>Build Your Quote</a>
             </div>
             <p className='hs-service-area'>Based in Pittsburgh, PA. Tell us your city to confirm home-installation availability, travel requirements and on-site support before choosing a package.</p>
             <a href='tel:+17243211106' className='az-phone'><PhoneCall size={18} aria-hidden='true' />Call +1 724 321 1106</a>
@@ -169,7 +170,7 @@ export default function ConnectedHomePage() {
         </div>
       </section>
       <div className='az-proof-strip'><div className='container'><span><HardHat size={20} aria-hidden='true' />Professional installation</span><span><Smartphone size={20} aria-hidden='true' />Household setup & training</span><span><ClipboardList size={20} aria-hidden='true' />Itemized proposal</span><span><MapPin size={20} aria-hidden='true' />Pittsburgh-based team</span></div></div>
-      <nav className='az-service-nav container' aria-label='Home security page sections'><a href='#solutions'>What we install</a><a href='#packages'>Packages</a><a href='#compare'>Compare</a><a href='#monitoring'>Monitoring</a><a href='#optional-upgrades'>Optional upgrades</a><a href='#home-process'>How it works</a></nav>
+      <nav className='az-service-nav container' aria-label='Home security page sections'><a href='#solutions'>What we install</a><a href='#packages'>Packages</a><a href='#build-your-quote'>Build your quote</a><a href='#compare'>Compare</a><a href='#monitoring'>Monitoring</a><a href='#optional-upgrades'>Optional upgrades</a><a href='#home-process'>How it works</a></nav>
 
       {/* Tier switcher + tile grid + price */}
       <section className='sh-packages' id='packages'>
@@ -373,6 +374,8 @@ export default function ConnectedHomePage() {
           </div>
         </div>
       </section>
+
+      <HomeQuoteBuilder />
 
       {/* Process */}
       <section className='clean-section clean-soft' id='home-process'>

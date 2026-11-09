@@ -1,5 +1,6 @@
 import { HOME_SERVICE, validHomePackage } from '../shared/home-inquiry.js'
 import express from 'express'
+import homeQuoteHandler from '../api/home-quote.js'
 import cors from 'cors'
 import fs from 'fs'
 import path from 'path'
@@ -28,6 +29,7 @@ app.use(cors({
   }
 }))
 app.use(express.json())
+app.post('/api/home-quote', homeQuoteHandler)
 
 const submissionsDir = path.join(__dirname, 'submissions')
 const submissionsFile = path.join(submissionsDir, 'quote-requests.json')
