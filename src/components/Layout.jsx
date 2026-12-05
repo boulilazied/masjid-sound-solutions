@@ -1,17 +1,33 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import RouteSeo from './Seo'
+import SiteLink from './SiteLink'
+import { useSite } from '../site-context'
+import { SITES, siteServingRoute } from '../../shared/sites.js'
 
-// Canonical division names. These exact strings must match src/components/Seo.jsx,
-// the JSON-LD @graph in index.html, and every division card across the site.
-const serviceLinks = [
-  { to: '/masjid-sound-solutions', label: 'Masjid Sound Solutions' },
-  { to: '/commercial-audio',       label: 'Commercial Audio Solutions' },
-  { to: '/connected-home',         label: 'Home Security & Smart Living' },
-  { to: '/event-rental-services',  label: 'Event Rental Services' },
-  // Not a division: a cross-division offer for schools, listed with the services.
-  { to: '/school-systems',         label: 'School Communication Systems' },
-]
+// Canonical division names. These exact strings must match src/seo-meta.js, the JSON-LD in
+// index.html / scripts/prerender.mjs, and every division card across the site.
+// Links to a route served by the other site are rendered as plain links to that domain (NavItem).
+const NAV = {
+  azaudios: [
+    { to: '/masjid-sound-solutions', label: 'Masjid Sound Solutions' },
+    { to: '/event-rental-services',  label: 'Event Rental Services' },
+    // Not a division: a cross-division offer for schools, listed with the services.
+    { to: '/school-systems',         label: 'School Communication Systems' },
+  ],
+  smart: [
+    { to: '/connected-home',   label: 'Home Security & Smart Living' },
+    { to: '/commercial-audio', label: 'Commercial Audio Solutions' },
+  ],
+}
+
+// NavLink for routes this site serves; a plain <a> to the owning domain otherwise.
+function NavItem({ to, className, children }) {
+  const site = useSite()
+  const owner = siteServingRoute(to, site.id)
+  if (owner !== site.id) return <a href={`${SITES[owner].origin}${to}`} className={className({ isActive: false })}>{children}</a>
+  return <NavLink to={to} className={className}>{children}</NavLink>
+}
 
 function HamburgerIcon() {
   return (
@@ -42,6 +58,9 @@ export default function Layout({ children }) {
   const [servicesOpen, setServicesOpen] = useState(false)
   const location = useLocation()
   const dropdownRef = useRef(null)
+  const site = useSite()
+  const serviceLinks = NAV[site.id]
+  const smart = site.id === 'smart'
 
   useEffect(() => {
     setMenuOpen(false)
@@ -68,7 +87,11 @@ export default function Layout({ children }) {
       <header className='site-header'>
         <div className='container header-inner'>
           <Link to='/' className='brand'>
-            <img src='/logo-az-header.webp' alt='AZ Audio Solutions logo' width='214' height='136' className='brand-logo brand-logo-wide' />
+            {site.logo ? (
+              <img src={site.logo} alt={`${site.brandName} logo`} width='214' height='136' className='brand-logo brand-logo-wide' />
+            ) : (
+              <span className='brand-wordmark'><strong>AZ</strong><em>Smart Touch</em></span>
+            )}
           </Link>
 
           <button
@@ -96,13 +119,13 @@ export default function Layout({ children }) {
               {servicesOpen && (
                 <div className='nav-dropdown'>
                   {serviceLinks.map(s => (
-                    <NavLink
+                    <NavItem
                       key={s.to}
                       to={s.to}
                       className={({ isActive }) => isActive ? 'nav-dropdown-item active' : 'nav-dropdown-item'}
                     >
                       {s.label}
-                    </NavLink>
+                    </NavItem>
                   ))}
                 </div>
               )}
@@ -111,15 +134,19 @@ export default function Layout({ children }) {
             {/* Mobile: show all service links flat */}
             <div className='nav-mobile-services'>
               {serviceLinks.map(s => (
-                <NavLink
+                <NavItem
                   key={s.to}
                   to={s.to}
                   className={({ isActive }) => isActive ? 'nav-link nav-link-sub active' : 'nav-link nav-link-sub'}
                 >
                   {s.label}
-                </NavLink>
+                </NavItem>
               ))}
             </div>
+
+            {!smart && (
+              <a href={SITES.smart.origin} className='nav-link'>Homes &amp; Businesses</a>
+            )}
 
             <NavLink to='/about' className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
               About
@@ -140,36 +167,45 @@ export default function Layout({ children }) {
       <footer className='site-footer'>
         <div className='container footer-grid'>
           <div>
-            <img src='/logo-az-footer.webp' alt='AZ Audio Solutions logo' width='460' height='307' loading='lazy' className='footer-logo' />
+            {smart ? (
+              <span className='brand-wordmark brand-wordmark-footer'><strong>AZ</strong><em>Smart Touch</em></span>
+            ) : (
+              <img src='/logo-az-footer.webp' alt='AZ Audio Solutions logo' width='460' height='307' loading='lazy' className='footer-logo' />
+            )}
             <p className='footer-copy'>
-              Professional audio and smart home solutions for masjids, commercial spaces, homes, and events across the USA and Canada.
+              {smart
+                ? 'Smart security and automation solutions for homes and businesses across the USA.'
+                : 'Professional audio solutions for masjids, schools and events across the USA and Canada.'}
             </p>
-            <div className='footer-social'>
-              <a href='https://www.instagram.com/azaudiosolutions' target='_blank' rel='noreferrer' className='footer-social-link' aria-label='Instagram'>
-                <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round'>
-                  <rect x='2' y='2' width='20' height='20' rx='5' ry='5'/>
-                  <circle cx='12' cy='12' r='4'/>
-                  <circle cx='17.5' cy='6.5' r='1' fill='currentColor' stroke='none'/>
-                </svg>
-              </a>
-              <a href='https://www.facebook.com/azaudiosolutions' target='_blank' rel='noreferrer' className='footer-social-link' aria-label='Facebook'>
-                <svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor'>
-                  <path d='M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z'/>
-                </svg>
-              </a>
-              {/* LinkedIn removed — linkedin.com/company/azaudiosolutions returns 404.
-                  Restore this link (and the matching sameAs entry in index.html)
-                  once the company page actually exists. */}
-            </div>
+            {site.sameAs.length > 0 && (
+              <div className='footer-social'>
+                <a href='https://www.instagram.com/azaudiosolutions' target='_blank' rel='noreferrer' className='footer-social-link' aria-label='Instagram'>
+                  <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round'>
+                    <rect x='2' y='2' width='20' height='20' rx='5' ry='5'/>
+                    <circle cx='12' cy='12' r='4'/>
+                    <circle cx='17.5' cy='6.5' r='1' fill='currentColor' stroke='none'/>
+                  </svg>
+                </a>
+                <a href='https://www.facebook.com/azaudiosolutions' target='_blank' rel='noreferrer' className='footer-social-link' aria-label='Facebook'>
+                  <svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor'>
+                    <path d='M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z'/>
+                  </svg>
+                </a>
+                {/* LinkedIn removed — linkedin.com/company/azaudiosolutions returns 404.
+                    Restore this link (and the matching sameAs entry in index.html)
+                    once the company page actually exists. */}
+              </div>
+            )}
           </div>
 
           <div>
             <div className='footer-heading'>Services</div>
             <ul className='footer-list'>
               {serviceLinks.map((s) => (
-                <li key={s.to}><Link to={s.to}>{s.label}</Link></li>
+                <li key={s.to}><SiteLink to={s.to}>{s.label}</SiteLink></li>
               ))}
-              <li><Link to='/services'>All Services</Link></li>
+              {!smart && <li><Link to='/services'>All Services</Link></li>}
+              {smart && <li><a href={SITES.azaudios.origin}>Masjids, schools &amp; events → {SITES.azaudios.brandName}</a></li>}
             </ul>
           </div>
 
@@ -178,8 +214,8 @@ export default function Layout({ children }) {
             <ul className='footer-list'>
               <li><a href='mailto:contact@azaudios.com'>contact@azaudios.com</a></li>
               <li><a href='tel:+17243211106'>+1 724 321 1106</a></li>
-              <li><a href='tel:+17244275661'>+1 724 427 5661</a></li>
-              <li>Pittsburgh, PA — USA &amp; Canada</li>
+              {!smart && <li><a href='tel:+17244275661'>+1 724 427 5661</a></li>}
+              <li>{smart ? 'Pittsburgh, PA — USA' : 'Pittsburgh, PA — USA & Canada'}</li>
             </ul>
             <div className='footer-contact-links'>
               <a
@@ -198,7 +234,7 @@ export default function Layout({ children }) {
         </div>
 
         <div className='container footer-bottom'>
-          © {new Date().getFullYear()} AZ Audio Solutions. All rights reserved. <Link to='/privacy'>Privacy notice</Link>
+          © {new Date().getFullYear()} {smart ? `${site.brandName}, ${site.legalName}` : site.brandName}. All rights reserved. <Link to='/privacy'>Privacy notice</Link>
         </div>
       </footer>
     </div>

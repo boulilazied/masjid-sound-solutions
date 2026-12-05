@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Link } from 'react-router-dom'
 import Layout from './components/Layout'
 import PrivacyPage from './pages/PrivacyPage'
 import HomePage from './pages/HomePage'
@@ -11,7 +11,9 @@ import EventRentalServicesPage from './pages/EventRentalServicesPage'
 import ConnectedHomePage from './pages/ConnectedHomePage'
 import AmjaPage from './pages/AmjaPage'
 import SchoolSystemsPage from './pages/SchoolSystemsPage'
-import { Link } from 'react-router-dom'
+import SmartHomePage from './pages/SmartHomePage'
+import SmartAboutPage from './pages/SmartAboutPage'
+import { useSite } from './site-context'
 
 function NotFound() {
   return (
@@ -30,25 +32,28 @@ function NotFound() {
   )
 }
 
+// Each site serves only the routes listed for it in shared/sites.js; everything else is NotFound.
+// Moved paths (/connected-home, /commercial-audio, /home-quote, /residential-audio) are redirected
+// by vercel.json on azaudios.com, so no client-side redirect is needed here.
 export default function App() {
+  const site = useSite()
+  const smart = site.id === 'smart'
+  const on = (path) => site.routes.includes(path)
   return (
     <Layout>
       <Routes>
-        <Route path='/' element={<HomePage />} />
-        <Route path='/services' element={<ServicesPage />} />
-        <Route path='/masjid-sound-solutions' element={<MasjidSoundSolutionsPage />} />
-        <Route path='/commercial-audio' element={<CommercialAudioPage />} />
-        {/* Retired division. The permanent (308) redirect lives in vercel.json; this
-            covers the local dev server and any client-side navigation. */}
-        <Route path='/residential-audio' element={<Navigate to='/connected-home' replace />} />
-        <Route path='/event-rental-services' element={<EventRentalServicesPage />} />
-        <Route path='/connected-home' element={<ConnectedHomePage />} />
-        <Route path='/school-systems' element={<SchoolSystemsPage />} />
-        <Route path='/about' element={<AboutPage />} />
+        <Route path='/' element={smart ? <SmartHomePage /> : <HomePage />} />
+        {on('/services') && <Route path='/services' element={<ServicesPage />} />}
+        {on('/masjid-sound-solutions') && <Route path='/masjid-sound-solutions' element={<MasjidSoundSolutionsPage />} />}
+        {on('/commercial-audio') && <Route path='/commercial-audio' element={<CommercialAudioPage />} />}
+        {on('/event-rental-services') && <Route path='/event-rental-services' element={<EventRentalServicesPage />} />}
+        {on('/connected-home') && <Route path='/connected-home' element={<ConnectedHomePage />} />}
+        {on('/school-systems') && <Route path='/school-systems' element={<SchoolSystemsPage />} />}
+        <Route path='/about' element={smart ? <SmartAboutPage /> : <AboutPage />} />
         <Route path='/privacy' element={<PrivacyPage />} />
         <Route path='/contact' element={<ContactPage />} />
         {/* Conference QR landing — renders the masjid division page. */}
-        <Route path='/amja' element={<AmjaPage />} />
+        {on('/amja') && <Route path='/amja' element={<AmjaPage />} />}
         <Route path='*' element={<NotFound />} />
       </Routes>
     </Layout>

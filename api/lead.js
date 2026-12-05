@@ -20,6 +20,7 @@
 import nodemailer from 'nodemailer'
 import fs from 'fs'
 import path from 'path'
+import { siteFromReq, mailIdentity } from '../shared/site-host.js'
 
 const GUIDE_FILENAME = 'AZ-Audio-Masjid-Sound-Guide.pdf'
 const GUIDE_PUBLIC_PATH = '/guides/masjid-sound-guide.pdf'
@@ -267,6 +268,8 @@ export default async function handler(req, res) {
   const emailPassword = process.env.EMAIL_PASSWORD
   const emailTo = process.env.EMAIL_TO || 'contact@azaudios.com'
   const origin = process.env.SITE_ORIGIN || 'https://azaudios.com'
+  const site = siteFromReq(req)
+  const identity = mailIdentity(site)
 
   const guide = await loadGuide(origin)
   const attachments = guide ? [guide] : []
@@ -290,10 +293,10 @@ export default async function handler(req, res) {
 
     notify: transporter
       ? transporter.sendMail({
-          from: `AZ Audio Solutions <${emailUser}>`,
+          from: `${identity.fromName} <${emailUser}>`,
           to: emailTo,
           replyTo: lead.email,
-          subject: `${lead.event} lead — ${lead.name} / ${lead.masjid} (${lead.city})`,
+          subject: `${identity.subjectTag}${lead.event} lead — ${lead.name} / ${lead.masjid} (${lead.city})`,
           html: internalEmail(lead),
           text: [
             `${lead.event} booth lead`,
@@ -316,7 +319,7 @@ export default async function handler(req, res) {
 
     confirm: transporter
       ? transporter.sendMail({
-          from: `AZ Audio Solutions <${emailUser}>`,
+          from: `${identity.fromName} <${emailUser}>`,
           to: lead.email,
           replyTo: emailTo,
           subject: 'Your Masjid Sound Guide — AZ Audio Solutions',

@@ -1,5 +1,7 @@
-import { Building2, HouseWifi, Mic2 } from 'lucide-react'
+import { Mic2 } from 'lucide-react'
 import DivisionPage from '../components/DivisionPage'
+import HomeDetails from '../components/HomeDetails'
+import { SITES } from '../../shared/sites.js'
 
 const divisions = [
   {
@@ -13,32 +15,6 @@ const divisions = [
       'Wireless microphone and podium microphone setup',
       'DSP tuning, delay, EQ, and feedback control',
       "Women's section, classroom, and overflow audio zones"
-    ]
-  },
-  {
-    title: 'Commercial Audio Solutions',
-    path: '/commercial-audio',
-    subtitle: 'Reliable audio for professional and public spaces',
-    Icon: Building2,
-    points: [
-      'Background music and paging systems',
-      'Office, school, and retail audio installations',
-      'Conference and meeting room audio',
-      'Multi-zone commercial speaker systems',
-      'Simple controls for staff and managers'
-    ]
-  },
-  {
-    title: 'Home Security & Smart Living',
-    path: '/connected-home',
-    subtitle: 'Home security, smart control and optional whole-home audio',
-    Icon: HouseWifi,
-    points: [
-      'Security cameras with recorder, video doorbell and alarm sensors',
-      'Smart locks and garage-door control',
-      'Smart lighting, thermostats and compatible motorized curtains',
-      'Optional home theater, whole-home and outdoor audio',
-      'Essential, Plus and Complete packages from $6,500'
     ]
   },
   {
@@ -58,11 +34,22 @@ const divisions = [
 
 export default function ServicesPage() {
   return (
-    <DivisionPage
-      eyebrow='Services'
-      title='Four service divisions under AZ Audio Solutions'
-      text='Each section is built around a different customer need: masjids, commercial buildings, homes, and events.'
-      divisions={divisions}
-    />
+    <>
+      <DivisionPage
+        eyebrow='Services'
+        title='Audio services from AZ Audio Solutions'
+        text='Built around different customer needs: masjids, schools and events. Homes and businesses are served by our sister brand, AZ Smart Touch.'
+        divisions={divisions}
+      />
+      <section className='section'>
+        <div className='container'>
+          <p style={{ textAlign: 'center' }}>
+            Looking for security, automation or sound for a home or business?{' '}
+            <a href={SITES.smart.origin}>Visit {SITES.smart.brandName}</a>.
+          </p>
+        </div>
+      </section>
+      <HomeDetails />
+    </>
   )
 }

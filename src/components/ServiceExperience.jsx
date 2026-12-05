@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { useSite } from '../site-context'
+import SiteLink from './SiteLink'
 import { ArrowRight, Check, PhoneCall } from 'lucide-react'
 import '../service-experience.css'
 
@@ -44,15 +46,16 @@ export function ExperienceClosing({ audience }) {
 }
 
 export default function ServiceExperience({ audience, text, services, whyUs }) {
+  const site = useSite()
   const content = audiences[audience]
   return <div className='az-experience'>
     <section className='az-service-hero'><div className='container az-service-hero-inner'><div className='az-service-hero-copy'><span className='eyebrow eyebrow-light'>{content.label}</span><h1>{content.headline}</h1><p>{text}</p><div className='az-hero-actions'><Link to='/contact' className='button button-primary'>Book a Free Consultation</Link><a href='tel:+17243211106' className='az-phone'><PhoneCall size={18} aria-hidden='true' />Call +1 724 321 1106</a></div><a className='az-hero-explore' href='#solutions'>Explore your options <ArrowRight size={17} aria-hidden='true' /></a></div><figure><img src={content.image} alt={content.alt} fetchPriority='high' /><figcaption>{content.caption}</figcaption></figure></div></section>
     <div className='az-proof-strip'><div className='container'><span><Check size={17} aria-hidden='true' />Free initial consultation</span><span><Check size={17} aria-hidden='true' />Itemized proposals</span><span><Check size={17} aria-hidden='true' />Professional installation & tuning</span></div></div>
-    <nav className='az-service-nav container' aria-label={`${content.label} page sections`}><a href='#benefits'>Everyday benefits</a><a href='#solutions'>Our solutions</a><a href='#process'>How it works</a><Link to='/school-systems'>School systems<ArrowRight size={15} aria-hidden='true' /></Link></nav>
+    <nav className='az-service-nav container' aria-label={`${content.label} page sections`}><a href='#benefits'>Everyday benefits</a><a href='#solutions'>Our solutions</a><a href='#process'>How it works</a><SiteLink to='/school-systems'>School systems<ArrowRight size={15} aria-hidden='true' /></SiteLink></nav>
     <section className='section' id='benefits'><div className='container'><div className='az-section-heading'><span className='eyebrow'>Built around everyday life</span><h2>{content.intro}</h2><p>{content.introText}</p></div><div className='az-benefit-grid'>{content.benefits.map(([title, description], i) => <article key={title}><span className='az-benefit-number'>0{i + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
     <ExperienceStories items={content.stories} />
     <section className='section surface-muted' id='solutions'><div className='container'><div className='az-section-heading'><span className='eyebrow'>Explore your options</span><h2>The right audio for your business.</h2><p>Choose your starting point. We will tailor the equipment and installation to your space.</p></div><div className='std-features-grid'>{services.map(svc => <article className='std-feature-card az-service-card' key={svc.title}><h3>{svc.title}</h3><p>{svc.text}</p><Link className='az-text-link' to='/contact' aria-label={`Discuss ${svc.title}`}>Discuss this solution<ArrowRight size={16} aria-hidden='true' /></Link></article>)}</div></div></section>
-    <section className='section'><div className='container split-layout'><div><span className='eyebrow'>Why AZ Audio</span><h2 className='az-large-heading'>Thoughtful design.<br />Practical installation.</h2><p>From the first conversation to the final walkthrough, we focus on clear sound and controls you feel comfortable using.</p></div><div className='value-panel az-value-panel'><ul className='check-list'>{whyUs.map(item => <li key={item}>{item}</li>)}</ul></div></div></section>
+    <section className='section'><div className='container split-layout'><div><span className='eyebrow'>Why {site.brandName}</span><h2 className='az-large-heading'>Thoughtful design.<br />Practical installation.</h2><p>From the first conversation to the final walkthrough, we focus on clear sound and controls you feel comfortable using.</p></div><div className='value-panel az-value-panel'><ul className='check-list'>{whyUs.map(item => <li key={item}>{item}</li>)}</ul></div></div></section>
     <ExperienceFaq items={content.faq} />
   </div>
 }

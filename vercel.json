@@ -7,26 +7,219 @@
   },
   "redirects": [
     {
+      "source": "/connected-home",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azaudios\\.com"
+        }
+      ],
+      "destination": "https://azsmarttouch.com/connected-home",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-audio",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azaudios\\.com"
+        }
+      ],
+      "destination": "https://azsmarttouch.com/commercial-audio",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-quote",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azaudios\\.com"
+        }
+      ],
+      "destination": "https://azsmarttouch.com/home-quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-quote/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azaudios\\.com"
+        }
+      ],
+      "destination": "https://azsmarttouch.com/home-quote/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/residential-audio",
-      "destination": "/connected-home",
-      "permanent": true
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azaudios\\.com"
+        }
+      ],
+      "destination": "https://azsmarttouch.com/connected-home",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/smart/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/azaudios/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/masjid-sound-solutions", "destination": "/masjid-sound-solutions.html" },
-    { "source": "/commercial-audio", "destination": "/commercial-audio.html" },
-    { "source": "/connected-home", "destination": "/connected-home.html" },
-    { "source": "/event-rental-services", "destination": "/event-rental-services.html" },
-    { "source": "/school-systems", "destination": "/school-systems.html" },
-    { "source": "/services", "destination": "/services.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/amja", "destination": "/amja.html" },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azsmarttouch\\.com"
+        }
+      ],
+      "destination": "/smart/index.html"
+    },
+    {
+      "source": "/connected-home",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azsmarttouch\\.com"
+        }
+      ],
+      "destination": "/smart/connected-home.html"
+    },
+    {
+      "source": "/commercial-audio",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azsmarttouch\\.com"
+        }
+      ],
+      "destination": "/smart/commercial-audio.html"
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azsmarttouch\\.com"
+        }
+      ],
+      "destination": "/smart/about.html"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azsmarttouch\\.com"
+        }
+      ],
+      "destination": "/smart/privacy.html"
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azsmarttouch\\.com"
+        }
+      ],
+      "destination": "/smart/contact.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azsmarttouch\\.com"
+        }
+      ],
+      "destination": "/smart/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azsmarttouch\\.com"
+        }
+      ],
+      "destination": "/smart/sitemap.xml"
+    },
     {
       "source": "/((?!api/).*)",
-      "destination": "/spa.html"
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?azsmarttouch\\.com"
+        }
+      ],
+      "destination": "/smart/spa.html"
+    },
+    {
+      "source": "/",
+      "destination": "/azaudios/index.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/azaudios/services.html"
+    },
+    {
+      "source": "/masjid-sound-solutions",
+      "destination": "/azaudios/masjid-sound-solutions.html"
+    },
+    {
+      "source": "/event-rental-services",
+      "destination": "/azaudios/event-rental-services.html"
+    },
+    {
+      "source": "/school-systems",
+      "destination": "/azaudios/school-systems.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/azaudios/about.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/azaudios/privacy.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/azaudios/contact.html"
+    },
+    {
+      "source": "/amja",
+      "destination": "/azaudios/amja.html"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/azaudios/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/azaudios/sitemap.xml"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/azaudios/spa.html"
     }
   ]
 }

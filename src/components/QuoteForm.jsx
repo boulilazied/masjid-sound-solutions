@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { HOME_SERVICE, HOME_PACKAGES, validHomePackage } from '../../shared/home-inquiry.js'
+import { useSite } from '../site-context'
+import SameCompanyNote from './SameCompanyNote'
 
 const initialState = {
   name: '',
@@ -14,6 +16,7 @@ const initialState = {
 }
 
 export default function QuoteForm() {
+  const smart = useSite().id === 'smart'
   const { search } = useLocation()
   const params = new URLSearchParams(search)
   const selectedPackage = validHomePackage(params.get('package'))
@@ -74,6 +77,7 @@ export default function QuoteForm() {
 
   return (
     <form className='quote-form' onSubmit={handleSubmit}>
+      <SameCompanyNote />
       {isHome && <div className='home-inquiry-summary'><strong>Home Security &amp; Smart Living</strong><p>{HOME_PACKAGES[form.homePackage] || 'Not sure which package? We can help you choose.'}</p><p>This is a consultation request. We will discuss your address, requirements and scheduling with you; an appointment is not booked by submitting this form.</p></div>}
       <div className='form-grid'>
         <label>
@@ -82,12 +86,12 @@ export default function QuoteForm() {
         </label>
 
         <label>
-          <span>{isHome ? 'Organization (optional)' : 'Organization / Masjid (optional)'}</span>
+          <span>{isHome || smart ? 'Organization (optional)' : 'Organization / Masjid (optional)'}</span>
           <input
             name='masjid'
             value={form.masjid}
             onChange={handleChange}
-            placeholder={isHome ? 'Leave blank for a personal home project' : 'Organization or masjid name'}
+            placeholder={isHome ? 'Leave blank for a personal home project' : smart ? 'Business name' : 'Organization or masjid name'}
           />
         </label>
 
@@ -114,7 +118,7 @@ export default function QuoteForm() {
         </label>
 
         <label>
-          <span>City / State or Province</span>
+          <span>{smart ? 'City / State' : 'City / State or Province'}</span>
           <input
             name='city'
             value={form.city}
@@ -129,11 +133,11 @@ export default function QuoteForm() {
             <option value=''>Select one</option>
             <option value='New installation'>New installation</option>
             <option value='Upgrade existing system'>Upgrade existing system</option>
-            <option value='Masjid audio design'>Masjid audio design</option>
-            <option value='Commercial audio system'>Commercial audio system</option>
-            <option value='Home security & smart living'>Home security &amp; smart living</option>
-            <option value='Event audio rental'>Event audio rental</option>
-            <option value='Streaming / recording setup'>Streaming / recording setup</option>
+            {!smart && <option value='Masjid audio design'>Masjid audio design</option>}
+            {smart && <option value='Commercial audio system'>Commercial audio system</option>}
+            {smart && <option value='Home security & smart living'>Home security &amp; smart living</option>}
+            {!smart && <option value='Event audio rental'>Event audio rental</option>}
+            {!smart && <option value='Streaming / recording setup'>Streaming / recording setup</option>}
             <option value='Troubleshooting / support'>Troubleshooting / support</option>
           </select>
         </label>
