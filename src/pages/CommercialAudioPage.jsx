@@ -1,6 +1,7 @@
 import { Building2, PhoneCall, PenLine, HardHat, Gauge, ShieldCheck } from 'lucide-react'
 import ServiceExperience, { ExperienceClosing } from '../components/ServiceExperience'
 import SectionHeading from '../components/SectionHeading'
+import SiteLink from '../components/SiteLink'
 
 const services = [
   {
@@ -10,10 +11,6 @@ const services = [
   {
     title: 'Conference & Meeting Room Audio',
     text: 'Speech-optimized ceiling speakers with echo cancellation and simple controls for clear in-room and hybrid communication.'
-  },
-  {
-    title: 'Schools & Educational Facilities',
-    text: 'Classroom PA, gymnasium sound reinforcement, and multi-zone audio systems built for daily school use.'
   },
   {
     title: 'Retail & Hospitality',
@@ -59,9 +56,9 @@ export default function CommercialAudioPage() {
     <>
       <ServiceExperience
         audience='business'
-        eyebrow='AZ Audio Division'
+        eyebrow='AZ Smart Touch'
         title='Commercial Audio Solutions'
-        text='Professional audio systems for offices, schools, retail spaces, and community centers — reliable, easy to operate, and built to last.'
+        text='Professional audio systems for offices, retail spaces, and community centers — reliable, easy to operate, and built to last.'
         Icon={Building2}
         services={services}
         whyUs={whyUs}
@@ -99,6 +96,17 @@ export default function CommercialAudioPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section className='section'>
+        <div className='container'>
+          <p style={{ color: 'var(--muted)' }}>
+            Also from AZ Audio Solutions:{' '}
+            <SiteLink to='/school-systems'>School systems</SiteLink> ·{' '}
+            <SiteLink to='/masjid-sound-solutions'>Masjid sound</SiteLink> ·{' '}
+            <SiteLink to='/event-rental-services'>Event rental</SiteLink> ·{' '}
+            <SiteLink to='/services'>All services</SiteLink>
+          </p>
         </div>
       </section>
       <ExperienceClosing audience='business' />

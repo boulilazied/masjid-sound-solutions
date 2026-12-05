@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import SameCompanyNote from './SameCompanyNote'
 
 export default function HomeQuoteBuilder() {
   const frame = useRef(null)
@@ -19,6 +20,7 @@ export default function HomeQuoteBuilder() {
         <div className='real-eyebrow'>Choose your own upgrades</div>
         <h2>Build your home installation quote.</h2>
         <p>For customers and sales representatives: select equipment, set quantities, and print an itemized estimate. These individual upgrades are quoted separately from the packages above.</p>
+        <SameCompanyNote />
         <iframe ref={frame} src='/home-quote/index.html' title='Home installation quote builder' style={{ width: '100%', height, border: '1px solid #d8e4e2', borderRadius: 18, display: 'block', background: '#f6f8fa' }} />
       </div>
     </section>

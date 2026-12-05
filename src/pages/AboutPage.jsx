@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Volume2, Building2, HouseWifi, Mic2, GraduationCap, BookOpen } from 'lucide-react'
+import { Volume2, Mic2, GraduationCap, BookOpen } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 
 const aboutDivisions = [
@@ -8,18 +8,6 @@ const aboutDivisions = [
     path: '/masjid-sound-solutions',
     Icon: Volume2,
     text: 'Specialized audio design for prayer halls, khutba clarity, multi-zone coverage, and volunteer-friendly controls.'
-  },
-  {
-    title: 'Commercial Audio Solutions',
-    path: '/commercial-audio',
-    Icon: Building2,
-    text: 'Background music, paging, conference room, and multi-zone systems for offices, schools, and retail spaces.'
-  },
-  {
-    title: 'Home Security & Smart Living',
-    path: '/connected-home',
-    Icon: HouseWifi,
-    text: 'Security cameras, smart locks, alarm sensors, lighting, climate and garage control, with optional whole-home audio, professionally installed and configured for your home.'
   },
   {
     title: 'Event Rental Services',
@@ -54,7 +42,7 @@ export default function AboutPage() {
             centered
             eyebrow='About AZ Audio Solutions'
             title='Professional audio for every space and every need'
-            text='AZ Audio Solutions is a USA and Canada-based company organized into four specialized divisions. We started with a deep focus on masjid audio and expanded to serve commercial buildings, homes, and events under one trusted brand.'
+            text='AZ Audio Solutions is a USA and Canada-based company. We started with a deep focus on masjid audio and expanded to serve schools and events. Homes and businesses are served by AZ Smart Touch, our sister brand.'
           />
         </div>
       </section>
@@ -63,8 +51,8 @@ export default function AboutPage() {
         <div className='container'>
           <SectionHeading
             centered
-            eyebrow='Our Four Divisions'
-            title='One company, four specialized services'
+            eyebrow='Our Services'
+            title='One company, focused services'
             text='Each division is built around a distinct space and customer type — so you get focused expertise, not a generic contractor.'
           />
           <div className='about-div-grid'>

@@ -1,0 +1,110 @@
+/* AZ Smart Touch look: navy with a gold accent, taken from the owner's flyer.
+   The hex values are eyeballed from a screenshot of the flyer, not from brand files;
+   replace them when the owner supplies exact brand colours. Only applies on the smart site. */
+html[data-site='smart'] {
+  --primary: #263754;
+  --primary-dark: #18253b;
+  --primary-soft: #edf0f6;
+  --gold: #f2b705;
+  --gold-dark: #8a6508;
+}
+
+html[data-site='smart'] .brand-wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+  color: var(--primary);
+  text-decoration: none;
+}
+html[data-site='smart'] .brand-wordmark strong {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+html[data-site='smart'] .brand-wordmark em {
+  font-size: 1rem;
+  font-weight: 600;
+  font-style: italic;
+  border-bottom: 3px solid var(--gold);
+  padding-bottom: 2px;
+}
+
+html[data-site='smart'] .button-gold {
+  background: var(--gold);
+  color: #18253b;
+  font-weight: 700;
+  border: 0;
+}
+html[data-site='smart'] .button-gold:hover {
+  background: #ffc61f;
+}
+
+/* Home page, modelled on the owner's flyer: navy field, white headline, gold call-to-action. */
+html[data-site='smart'] .brand-wordmark-footer { color: #fff; }
+html[data-site='smart'] .smart-hero {
+  background: linear-gradient(135deg, #18253b 0%, #263754 60%, #31456b 100%);
+  color: #fff;
+  padding: clamp(3rem, 8vw, 6rem) 0;
+}
+html[data-site='smart'] .smart-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+  margin: 0 0 1rem;
+}
+html[data-site='smart'] .smart-hero-sub { font-size: 1.25rem; opacity: 0.9; margin: 0 0 1.75rem; }
+html[data-site='smart'] .smart-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+html[data-site='smart'] .button-outline-light {
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  color: #fff;
+  background: transparent;
+}
+html[data-site='smart'] .button-outline-light:hover { background: rgba(255, 255, 255, 0.12); }
+
+html[data-site='smart'] .smart-tiles {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+html[data-site='smart'] .smart-tiles-main { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+html[data-site='smart'] .smart-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 1.25rem 0.75rem;
+  border: 2px solid var(--primary);
+  border-radius: 18px;
+  color: var(--primary);
+  font-weight: 600;
+}
+html[data-site='smart'] .smart-tile small { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+html[data-site='smart'] .smart-more-title {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 2.5rem 0 1rem;
+}
+html[data-site='smart'] .smart-split { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+html[data-site='smart'] .smart-package-list { list-style: none; padding: 0; margin: 1rem 0 1.5rem; display: grid; gap: 0.75rem; }
+html[data-site='smart'] .smart-package-list li { display: flex; flex-direction: column; }
+html[data-site='smart'] .smart-price { color: var(--gold-dark); font-weight: 700; }
+
+/* Collapsed "More details" block on /connected-home (nothing removed, just folded away). */
+.hs-more-details > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  color: var(--primary);
+  list-style-position: inside;
+}
+.hs-more-details[open] > summary { margin-bottom: 1.5rem; }

@@ -1,5 +1,6 @@
 import { HOME_PACKAGES, HOME_SERVICE, validHomePackage } from '../shared/home-inquiry.js'
 import nodemailer from 'nodemailer'
+import { siteFromReq, mailIdentity } from '../shared/site-host.js'
 
 function escapeHtml(value = '') {
   return String(value)
@@ -68,6 +69,8 @@ export default async function handler(req, res) {
   const emailUser = process.env.EMAIL_USER
   const emailPassword = process.env.EMAIL_PASSWORD
   const emailTo = process.env.EMAIL_TO || 'contact@azaudios.com'
+  const site = siteFromReq(req)
+  const identity = mailIdentity(site)
 
   if (!emailUser || !emailPassword) {
     console.error('EMAIL_USER or EMAIL_PASSWORD is not set')
@@ -89,13 +92,14 @@ export default async function handler(req, res) {
     })
 
     await transporter.sendMail({
-      from: `AZ Audio Solutions <${emailUser}>`,
+      from: `${identity.fromName} <${emailUser}>`,
       to: emailTo,
       replyTo: email,
-      subject: `New Quote Request — ${name}${masjid ? ` / ${masjid}` : ''}`,
+      subject: `${identity.subjectTag}New Quote Request — ${name}${masjid ? ` / ${masjid}` : ''}`,
       html: buildQuoteEmail({ name, masjid, email, phone, city, needs, message, homePackage }),
       text: [
         'New Quote Request',
+        `Site: ${site.brandName} (${site.origin})`,
         '',
         `Name: ${name}`,
         `Organization / Masjid: ${masjid || '—'}`,

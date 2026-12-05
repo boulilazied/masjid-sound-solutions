@@ -1,4 +1,7 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { useSite } from '../site-context'
+import { HOME_PACKAGE_DETAILS } from '../../shared/home-packages.js'
 import HomeQuoteBuilder from '../components/HomeQuoteBuilder'
 import { homeInquiryPath } from '../../shared/home-inquiry.js'
 import { ExperienceFaq, ExperienceStories } from '../components/ServiceExperience'
@@ -20,10 +23,10 @@ const TIER_ORDER = ['essential', 'plus', 'complete']
 
 const TIERS = {
   essential: {
-    name: 'Essential Home Security',
-    short: 'Essential',
-    price: '$6,500',
-    summary: 'A professionally installed security foundation.',
+    name: HOME_PACKAGE_DETAILS.essential.name,
+    short: HOME_PACKAGE_DETAILS.essential.short,
+    price: HOME_PACKAGE_DETAILS.essential.price,
+    summary: HOME_PACKAGE_DETAILS.essential.summary,
     offerImage: '/home-offer/entry-v1.webp',
     inherits: null,
     tagline: 'Start with protection. Add comfort later.',
@@ -38,10 +41,10 @@ const TIERS = {
     ],
   },
   plus: {
-    name: 'Smart Home Plus',
-    short: 'Plus',
-    price: '$8,500',
-    summary: 'Everything in Essential Home Security, plus everyday automation.',
+    name: HOME_PACKAGE_DETAILS.plus.name,
+    short: HOME_PACKAGE_DETAILS.plus.short,
+    price: HOME_PACKAGE_DETAILS.plus.price,
+    summary: HOME_PACKAGE_DETAILS.plus.summary,
     offerImage: '/home-offer/automation-interior-v2.webp',
     inherits: 'Essential Home Security',
     tagline: 'Security that also runs your daily routine.',
@@ -55,10 +58,10 @@ const TIERS = {
     ],
   },
   complete: {
-    name: 'Complete Connected Home',
-    short: 'Complete',
-    price: '$12,500',
-    summary: 'For larger homes or wider property coverage.',
+    name: HOME_PACKAGE_DETAILS.complete.name,
+    short: HOME_PACKAGE_DETAILS.complete.short,
+    price: HOME_PACKAGE_DETAILS.complete.price,
+    summary: HOME_PACKAGE_DETAILS.complete.summary,
     offerImage: '/home-offer/coverage-v1.webp',
     inherits: 'Smart Home Plus',
     tagline: 'Wider coverage, more automation, and a full handover.',
@@ -150,6 +153,18 @@ function Cell({ value }) {
 }
 
 export default function ConnectedHomePage() {
+  const site = useSite()
+  const { hash } = useLocation()
+  // In-page links such as #monitoring point into the collapsed "More details" block: open it first.
+  useEffect(() => {
+    if (!hash) return
+    const target = document.getElementById(hash.slice(1))
+    const details = target?.closest('details')
+    if (details) {
+      details.open = true
+      target.scrollIntoView()
+    }
+  }, [hash])
   return (
     <div className='smarthome-page'>
 
@@ -206,7 +221,7 @@ export default function ConnectedHomePage() {
           <p className='hs-image-disclosure'>Package images are AI-generated illustrations of the services, not completed AZ Audio installations or exact equipment models.</p>
           <div className='sh-price-side hs-pkg-contact'>
             <a className='hs-bigphone' href='tel:+17243211106'><PhoneCall size={20} aria-hidden='true' />Questions? Call +1 724 321 1106</a>
-            <a className='sh-price-contact' href='https://azaudios.com'><Globe size={15} strokeWidth={2} />AZaudios.com</a>
+            <a className='sh-price-contact' href='https://azaudios.com'><Globe size={15} strokeWidth={2} />Our audio company</a>
             <a className='sh-price-contact' href='mailto:contact@azaudios.com'><Mail size={15} strokeWidth={2} />contact@azaudios.com</a>
           </div>
           <p className='sh-fineprint'>
@@ -262,6 +277,10 @@ export default function ConnectedHomePage() {
         </div>
       </section>
 
+      <section className='clean-section clean-white hs-more'>
+        <div className='container'>
+          <details className='hs-more-details'>
+            <summary>More details: costs, everyday use, monitoring and optional upgrades</summary>
       <section className='clean-section clean-soft' id='ownership-costs'>
         <div className='container'>
           <div className='clean-section-intro centered'><div className='real-eyebrow'>Plan the whole cost</div><h2>Installation and ongoing services, explained separately.</h2><p>Your proposal separates equipment and installation from any recurring services. Review both before you approve the project.</p></div>
@@ -361,7 +380,7 @@ export default function ConnectedHomePage() {
           <div className='clean-section-intro centered' id='audio-entertainment' style={{ marginTop: '3.5rem' }}>
             <div className='real-eyebrow'>Audio &amp; Entertainment</div>
             <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', margin: '0.4rem 0 0.6rem' }}>Great sound, designed into the same project.</h3>
-            <p>Audio is where AZ Audio started. These options are designed alongside your security and comfort system, not as a separate job.</p>
+            <p>Audio is where AZ Audio Solutions started. These options are designed alongside your security and comfort system, not as a separate job.</p>
           </div>
           <div className='why-grid'>
             {audioUpgrades.map((item) => (
@@ -372,6 +391,10 @@ export default function ConnectedHomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+          </details>
         </div>
       </section>
 
@@ -406,7 +429,7 @@ export default function ConnectedHomePage() {
       <ExperienceFaq items={[
         ['What does the starting price include?', 'The listed equipment and allowances, standard installation materials, professional installation, and programming, under standard installation conditions. Final quantities, camera placement, cable pathways, compatibility, recurring services and pricing are confirmed after the home survey.'],
         ['Will there be ongoing monthly costs?', 'It depends on the selected equipment and services. Professional monitoring is separate and optional. Ask us to identify any required or optional app, cloud-storage and connectivity fees, along with their terms, in your itemized proposal.'],
-        ['Where can you install a home system?', 'Our team is based in Pittsburgh, PA. Share your city and state or province so we can confirm residential installation availability, travel requirements and on-site support before you choose a package.'],
+        ['Where can you install a home system?', 'Our team is based in Pittsburgh, PA. Share your city and state so we can confirm residential installation availability, travel requirements and on-site support before you choose a package.'],
         ['What is an allowance?', 'A starting quantity included in the package price, such as door and window sensors or smart light switches. Your home survey confirms how many your home needs, and any additional quantity is itemized in your proposal.'],
         ['Is professional emergency monitoring included?', 'No. Camera viewing, phone alerts and an on-site alarm are different from an operator responding to an alarm. Monitoring availability, third-party agreements and recurring fees are confirmed with you before it is added to a proposal.'],
         ['Can I add home theater or whole-home audio?', 'Yes. Home theater, whole-home audio, outdoor speakers and media-room calibration are optional upgrades, designed as part of the same project and itemized in your proposal.'],
@@ -430,7 +453,7 @@ export default function ConnectedHomePage() {
         </div>
       </section>
 
-      <nav className='hs-mobile-actions' aria-label='Home consultation actions'><a href='tel:+17243211106'>Call AZ Audio</a><Link to={homeInquiryPath()}>Request consultation</Link></nav>
+      <nav className='hs-mobile-actions' aria-label='Home consultation actions'><a href='tel:+17243211106'>{`Call ${site.brandName}`}</a><Link to={homeInquiryPath()}>Request consultation</Link></nav>
     </div>
   )
 }

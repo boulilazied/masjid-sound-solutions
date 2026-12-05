@@ -2,9 +2,12 @@ import { useSearchParams } from 'react-router-dom'
 import { validHomePackage } from '../../shared/home-inquiry.js'
 import SectionHeading from '../components/SectionHeading'
 import QuoteForm from '../components/QuoteForm'
+import { useSite } from '../site-context'
 
 export default function ContactPage() {
   const [params] = useSearchParams()
+  const site = useSite()
+  const smart = site.id === 'smart'
   const isHome = params.get('service') === 'connected-home' || Boolean(validHomePackage(params.get('package')))
   return (
     <section className='section page-top surface-muted'>
@@ -46,7 +49,7 @@ export default function ContactPage() {
             </div>
             <div className='contact-item'>
               <strong>Region</strong>
-              <span>Based in Pittsburgh, PA — serving Pennsylvania, Ohio, West Virginia, Michigan, and projects across the USA and Canada.</span>
+              <span>{smart ? 'Based in Pittsburgh, PA — serving projects across the USA.' : 'Based in Pittsburgh, PA — serving Pennsylvania, Ohio, West Virginia, Michigan, and projects across the USA and Canada.'}</span>
             </div>
           </div>
         </div>

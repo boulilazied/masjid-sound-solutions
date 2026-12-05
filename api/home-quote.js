@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer'
 import { randomUUID } from 'node:crypto'
 import { products, quantityIds } from '../shared/home-quote-catalog.js'
+import { siteFromReq, mailIdentity } from '../shared/site-host.js'
 
 export function validateQuote(body) {
   const quote = {}
@@ -29,9 +30,11 @@ export function createHandler({ env = process.env, createTransport = nodemailer.
     let quote
     try { quote = validateQuote(req.body) } catch (error) { return res.status(400).json({ ok: false, error: error.message }) }
     if (!env.EMAIL_USER || !env.EMAIL_PASSWORD) return res.status(503).json({ ok: false, error: 'Email delivery is not configured on this server. Your draft is still saved on this device.' })
+    const site = siteFromReq(req)
+    const identity = mailIdentity(site)
     const quoteId = randomUUID()
     const text = [
-      'AZ Audio — Home installation estimate', `Quote: ${quoteId}`, `Saved: ${new Date().toISOString()}`,
+      'AZ Audio — Home installation estimate', `Site: ${site.brandName}`, `Quote: ${quoteId}`, `Saved: ${new Date().toISOString()}`,
       `Customer: ${quote.customer}`, `Sales representative: ${quote.rep}`, `Address: ${quote.address || '—'}`, '',
       ...quote.items.map(p => `${p.name} | Quantity: ${p.quantity} | ${p.id === 13 ? 'First room $2,070; each additional room $1,000' : p.id === 12 ? 'Starting from $2,755' : 'Unit: $' + p.price.toFixed(0)} | Line: ${p.id === 12 ? 'From ' : ''}$${p.lineTotal.toFixed(0)}\n${p.desc}${p.note ? '\n' + p.note : ''}`),
       '', `Estimated total${quote.items.some(p => p.id === 12) ? ' starting from' : ''}: $${quote.total.toFixed(0)} USD`, 'Model preferences, microphones and any required additional audio equipment are quoted separately. Equipment and installation included in the base estimate. Tax excluded. Subject to site assessment and compatibility confirmation.',
@@ -42,8 +45,8 @@ export function createHandler({ env = process.env, createTransport = nodemailer.
     const transporter = createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: env.EMAIL_USER, pass: env.EMAIL_PASSWORD }, connectionTimeout: 10000, socketTimeout: 15000 })
     try {
       const result = await transporter.sendMail({
-        from: `AZ Audio Solutions <${env.EMAIL_USER}>`, to: 'contact@azaudios.com',
-        subject: `Home quote — ${quote.customer.replace(/[\r\n]/g, ' ').slice(0, 120)}`, text,
+        from: `${identity.fromName} <${env.EMAIL_USER}>`, to: 'contact@azaudios.com',
+        subject: `${identity.subjectTag}Home quote — ${quote.customer.replace(/[\r\n]/g, ' ').slice(0, 120)}`, text,
         attachments: [{ filename: `home-quote-${quoteId}.json`, content: JSON.stringify({ version: 1, ...Object.fromEntries(['customer', 'rep', 'address', 'notes', 'screenSize', 'projectorQuality', 'theatreNotes', 'speakerType', 'soundQuality', 'soundNotes','projectorModel','theatreSpeakerModel','theatreMicNeed','theatreMicModel','theatreMicCount','speakerModel','soundMicNeed','soundMicModel','soundMicCount','theatrePlanning','screenNeeded','screenChoice','theatreSpeakerCount','soundPlanning','soundSpeakerCount', 'myq'].map(key => [key, quote[key]])), selected: Object.fromEntries(quote.items.map(p => [p.id, p.quantity])), quoteId, estimatedTotal: quote.total, theatreStartingPrice: quote.items.some(p => p.id === 12) }, null, 2), contentType: 'application/json' }],
       })
       if (!result.accepted?.some(address => String(address).toLowerCase() === 'contact@azaudios.com')) throw Error('Recipient not accepted')

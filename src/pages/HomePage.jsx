@@ -1,8 +1,12 @@
 import { Link } from 'react-router-dom'
-import { Building2, HouseWifi, Mic2, ClipboardCheck, Receipt, Wrench, Headphones, GraduationCap, BookOpen, PhoneCall, PenLine, HardHat, Gauge } from 'lucide-react'
+import { HouseWifi, Mic2, GraduationCap, BookOpen } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import MasjidIcon from '../components/MasjidIcon'
+import { SITES } from '../../shared/sites.js'
 
+// Short home page: hero, services, work, expertise, call to action. Process, equipment standards
+// and project commitments live on /services (components/HomeDetails.jsx). Homes and businesses are
+// served by AZ Smart Touch (linked from the hero and the header).
 const divisions = [
   {
     title: 'Masjid Sound Solutions',
@@ -12,17 +16,10 @@ const divisions = [
     text: 'Specialized masjid audio design, khutba intelligibility improvement, speaker coverage optimization, DSP tuning, and volunteer-friendly controls.'
   },
   {
-    title: 'Commercial Audio Solutions',
-    path: '/commercial-audio',
-    Icon: Building2,
-    text: 'Professional audio for offices, schools, retail, community centers, paging systems, background music, and conference spaces.'
-  },
-  {
-    title: 'Home Security & Smart Living',
-    path: '/connected-home',
-    Icon: HouseWifi,
-    text: 'Professionally installed cameras, alarm sensors, smart locks, video doorbells, lighting, climate, garage control, and optional whole-home audio — all designed around your home and made simple to use.',
-    cta: 'Explore Home Solutions →'
+    title: 'School Communication Systems',
+    path: '/school-systems',
+    Icon: GraduationCap,
+    text: 'Multi-zone PA and automatic bells, classroom IP intercom with paging, and IP video security, designed, installed and programmed on one network with staff training.'
   },
   {
     title: 'Event Rental Services',
@@ -32,72 +29,11 @@ const divisions = [
   }
 ]
 
-// Short descriptors for the brand-hierarchy diagram. Kept next to `divisions`
-// so the two never drift apart.
-const hierarchy = [
-  { path: '/masjid-sound-solutions', title: 'Masjid Sound Solutions',      Icon: MasjidIcon, text: 'masjid & prayer-hall audio' },
-  { path: '/commercial-audio',       title: 'Commercial Audio Solutions',  Icon: Building2,  text: 'offices, schools & facilities' },
-  { path: '/connected-home',         title: 'Home Security & Smart Living', Icon: HouseWifi, text: 'home security, smart control & optional audio' },
-  { path: '/event-rental-services',  title: 'Event Rental Services',       Icon: Mic2,       text: 'events & PA rental support' },
-]
-
 // Installation photography only. Illustrative home artwork is not customer proof.
 const work = [
   { img: '/home/work-mics.jpg', title: 'Khutba microphones',  text: 'Podium and wireless mics set for speech clarity in a live prayer hall.' },
   { img: '/home/work-rack.jpg', title: 'Equipment rack build', text: 'Organised, labelled rack with clean cable management and serviceable layout.' },
   { img: '/home/work-app.jpg',  title: 'Zone control in hand', text: 'Per-zone source and volume control from a phone on the local network.' },
-]
-
-// Every item here must be verifiable from how we actually operate — no project
-// counts, no client counts, no figures we cannot substantiate on request.
-const stats = [
-  { num: '4',    label: 'Service Divisions' },
-  { num: 'Free', label: 'Initial Consultation' },
-  { num: 'MSc',  label: 'Signal Processing Engineer' },
-  { num: '100%', label: 'Itemized Proposals' },
-]
-
-const steps = [
-  { num: '1', title: 'Consultation',      text: 'Site visit or call to assess your space, needs, and existing setup.', Icon: PhoneCall },
-  { num: '2', title: 'Design & Proposal', text: 'Custom system design with clear scope, equipment list, and transparent pricing.', Icon: PenLine },
-  { num: '3', title: 'Installation',      text: 'Professional installation with minimal disruption and clean cable management.', Icon: HardHat },
-  { num: '4', title: 'Tuning & Support',  text: 'DSP tuning, staff training, and ongoing support after handover.', Icon: Gauge },
-]
-
-const commitments = [
-  {
-    Icon: ClipboardCheck,
-    title: 'Honest Assessment',
-    text: 'We assess your real needs before recommending anything. No overselling, no equipment you do not need.',
-  },
-  {
-    Icon: Receipt,
-    title: 'Transparent Pricing',
-    text: 'Every proposal is itemized with a clear equipment list and scope. You know exactly what you are paying for.',
-  },
-  {
-    Icon: Wrench,
-    title: 'Clean Installation',
-    text: 'Professional cable management, organized rack build, and a system that looks as good as it sounds.',
-  },
-  {
-    Icon: Headphones,
-    title: 'Support After Handover',
-    text: 'We do not disappear after installation. Remote and on-site support is available whenever you need it.',
-  },
-]
-
-// Manufacturers whose equipment we specify and install. This is a statement about
-// the equipment we build with — not a claim of dealer, partner, or reseller status.
-const brands = [
-  { name: 'JBL',        file: 'jbl.svg' },
-  { name: 'QSC',        file: 'qsc.svg' },
-  { name: 'Yamaha',     file: 'yamaha.svg' },
-  { name: 'Shure',      file: 'shure.svg' },
-  { name: 'Sennheiser', file: 'sennheiser.svg' },
-  { name: 'TOA',        file: 'toa.svg' },
-  { name: 'DBX',        file: 'dbx.svg' },
-  { name: 'Atlas IED',  file: 'atlasied.svg' },
 ]
 
 export default function HomePage() {
@@ -110,9 +46,8 @@ export default function HomePage() {
           <h1>AZ Audio Solutions</h1>
           <p className='hp-hero-slogan'>Premium Quality. Affordable Cost.</p>
           <p className='hp-hero-lead'>
-            Professional audio and connected home solutions for masjids, commercial facilities,
-            events and residential projects. We design, install, tune and support systems that
-            sound clear and stay easy to use.
+            Professional audio solutions for masjids, schools and events. We design, install,
+            tune and support systems that sound clear and stay easy to use.
           </p>
           <div className='hp-hero-actions'>
             <Link to='/contact' className='hp-btn hp-btn-gold'>Request a Quote</Link>
@@ -131,24 +66,8 @@ export default function HomePage() {
         <figure className='hp-modern-visual'>
           <img src='/home-offer/audio-installation-v1.webp' alt='Illustrative professional audio installation with digital mixer, equipment rack, microphones and installed speakers' width='1536' height='1024' fetchPriority='high' />
           <figcaption>AI-generated illustration of an audio installation. Explore our services for your space.</figcaption>
-          <Link to='/connected-home' className='hp-home-offer-link'><HouseWifi size={20} aria-hidden='true' /><span>For your home<strong>Security, smart control &amp; optional home cinema →</strong></span></Link>
+          <a href={SITES.smart.origin} className='hp-home-offer-link'><HouseWifi size={20} aria-hidden='true' /><span>For homes &amp; businesses<strong>Smart security &amp; automation → {SITES.smart.brandName}</strong></span></a>
         </figure>
-        </div>
-      </section>
-
-      <section className='hp-stats-strip'>
-        <div className='container'>
-          <div className='hp-stats-row'>
-            {stats.map((s, i) => (
-              <div key={s.num} className='hp-stat-group'>
-                <div className='hp-stat'>
-                  <span className='hp-stat-num'>{s.num}</span>
-                  <span className='hp-stat-label'>{s.label}</span>
-                </div>
-                {i < stats.length - 1 && <div className='hp-stat-divider' />}
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -158,7 +77,7 @@ export default function HomePage() {
             centered
             eyebrow='Our Services'
             title='Choose the audio service you need'
-            text='AZ Audio Solutions is organized into four clear divisions so each customer quickly finds the right service.'
+            text='AZ Audio Solutions is organized into clear divisions so each customer quickly finds the right service.'
           />
           <div className='division-tabs'>
             {divisions.map((division, i) => (
@@ -171,73 +90,6 @@ export default function HomePage() {
                 <p>{division.text}</p>
                 <span className='division-tab-cta'>{division.cta || 'Learn more →'}</span>
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className='section' id='about-az'>
-        <div className='container'>
-          <SectionHeading
-            centered
-            eyebrow='About'
-            title='About AZ Audio Solutions'
-            text='AZ Audio Solutions specializes in professional audio system design, installation, DSP tuning, acoustic optimization, and multi-zone audio control. We serve masjids, schools, commercial facilities, event venues, and residential clients across North America. Our expertise includes speech intelligibility improvement, acoustic analysis, system commissioning, and long-term support for mission-critical audio environments.'
-          />
-
-          <div className='hp-tree'>
-            <div className='hp-tree-parent'>
-              <span className='hp-tree-parent-tag'>Parent company</span>
-              <strong>AZ Audio Solutions</strong>
-              <span className='hp-tree-parent-sub'>Four specialized service divisions</span>
-            </div>
-
-            <div className='hp-tree-stem' aria-hidden='true' />
-
-            <ul className='hp-tree-branches'>
-              {hierarchy.map((h) => (
-                <li key={h.path}>
-                  <Link to={h.path} className='hp-tree-node'>
-                    <span className='hp-tree-node-icon'><h.Icon size={22} strokeWidth={1.5} /></span>
-                    <strong>{h.title}</strong>
-                    <span className='hp-tree-node-text'>
-                      A service division of AZ Audio Solutions for {h.text}.
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <p style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-            <Link to='/contact' className='button button-primary'>Contact AZ Audio Solutions</Link>
-          </p>
-        </div>
-      </section>
-
-      <section className='section'>
-        <div className='container'>
-          <SectionHeading
-            centered
-            eyebrow='How It Works'
-            title='From first call to final tuning'
-            text='A clear, predictable four-step process on every project — no surprises.'
-          />
-          <div className='process-timeline hp-timeline'>
-            {steps.map((step) => (
-              <div key={step.num} className='process-step'>
-                <div className='process-step-top'>
-                  <span className='process-step-badge'>{step.num}</span>
-                  <div className='process-step-vline' />
-                  <div className='process-step-circle'>
-                    <step.Icon size={28} strokeWidth={1.5} />
-                  </div>
-                </div>
-                <div className='process-step-body'>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </div>
             ))}
           </div>
         </div>
@@ -297,47 +149,6 @@ export default function HomePage() {
                 just someone who has measured a room.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Equipment standards */}
-      <section className='section surface-muted'>
-        <div className='container'>
-          <SectionHeading
-            centered
-            eyebrow='Equipment Standards'
-            title='Built with proven professional AV equipment'
-            text='We specify established manufacturer ecosystems rather than unbranded hardware — so replacement parts, firmware updates, and service remain available for the full life of your system.'
-          />
-          <div className='brand-grid-clean'>
-            {brands.map((brand) => (
-              <div key={brand.name} className='clean-brand-tile'>
-                <img src={`/brand-logos/${brand.file}`} alt={`${brand.name} logo`} loading='lazy' />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className='section surface-muted'>
-        <div className='container'>
-          <SectionHeading
-            centered
-            eyebrow='Our Standards'
-            title='What every project includes'
-            text='Clear communication, clean work, and accountability — on every job, regardless of size.'
-          />
-          <div className='hp-commitments'>
-            {commitments.map((c) => (
-              <div key={c.title} className='hp-commitment'>
-                <div className='hp-commitment-icon'>
-                  <c.Icon size={22} strokeWidth={1.5} />
-                </div>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
