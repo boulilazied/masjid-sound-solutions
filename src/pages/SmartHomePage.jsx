@@ -4,6 +4,9 @@ import { HOME_PACKAGE_DETAILS } from '../../shared/home-packages.js'
 
 // Wording follows the owner's AZ Smart Touch flyer (headline, tagline, service names, the battery
 // backup line) plus package names and prices already published on /connected-home.
+// Promotion printed on the owner's flyer ("Use Code: AZSAVE27 when you call to get a discount!").
+const DISCOUNT_CODE = 'AZSAVE27'
+
 const MAIN = [
   { Icon: Cctv, label: 'Security Cameras' },
   { Icon: Siren, label: 'Alarm System' },
@@ -32,6 +35,9 @@ export default function SmartHomePage() {
               </a>
               <SiteLink to='/contact' className='button button-outline-light'>Contact us today</SiteLink>
             </div>
+            <p className='smart-code'>
+              Use code <strong>{DISCOUNT_CODE}</strong> when you call to get a discount!
+            </p>
           </div>
         </div>
       </section>

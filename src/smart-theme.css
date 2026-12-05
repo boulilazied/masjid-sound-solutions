@@ -108,3 +108,15 @@ html[data-site='smart'] .smart-price { color: var(--gold-dark); font-weight: 700
   list-style-position: inside;
 }
 .hs-more-details[open] > summary { margin-bottom: 1.5rem; }
+
+html[data-site='smart'] .smart-code {
+  display: inline-block;
+  margin: 1.25rem 0 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(242, 183, 5, 0.16);
+  border: 1px solid var(--gold);
+  color: #fff;
+  font-size: 0.98rem;
+}
+html[data-site='smart'] .smart-code strong { color: var(--gold); letter-spacing: 0.04em; }
