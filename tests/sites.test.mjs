@@ -28,9 +28,10 @@ test('siteServingRoute keeps local routes local and finds the owner otherwise', 
   assert.equal(siteServingRoute('/school-systems', 'smart'), 'azaudios')
 })
 
-test('smart site has no social links and no logo image yet', () => {
+test('smart site has no social links and uses the AZ mark, not the full AZ Audio logo', () => {
   assert.deepEqual(SITES.smart.sameAs, [])
   assert.equal(SITES.smart.logo, null)
+  assert.equal(SITES.smart.mark, '/smart-logo-mark.png')
   assert.equal(SITES.smart.legalName, 'AZ Audio Solutions LLC')
   assert.equal(SITES.smart.brandName, 'AZ Smart Touch')
 })

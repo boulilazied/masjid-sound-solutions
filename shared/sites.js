@@ -18,7 +18,10 @@ export const SITES = {
     brandName: 'AZ Smart Touch',
     legalName: 'AZ Audio Solutions LLC',
     routes: ['/', '/connected-home', '/commercial-audio', '/about', '/privacy', '/contact'],
-    logo: null, // text wordmark until the owner supplies a logo
+    logo: null,
+    // Gold AZ mark cropped from the AZ Audio Solutions logo (owner: "use the same as az"); the logo
+    // itself reads "AZ Audio Solutions", so only the mark is used, beside the text "Smart Touch".
+    mark: '/smart-logo-mark.png',
     ogImage: '/smart-home/hero-home.jpg',
     sameAs: [], // filled when AZ Smart Touch profiles exist
   },

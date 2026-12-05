@@ -70,6 +70,10 @@ function pageHtml(site, route) {
   html = setTag(html, /(<meta name="robots" content=")[^"]*(")/, attr(m.robots), 'robots', route)
   html = setTag(html, /(<meta name="author" content=")[^"]*(")/, attr(site.brandName), 'author', route)
   html = setTag(html, /(<link rel="canonical" href=")[^"]*(")/, attr(m.canonical), 'canonical', route)
+  if (site.mark) {
+    html = setTag(html, /(<link rel="icon"\s+href=")[^"]*(")/, attr(site.mark), 'icon', route)
+    html = setTag(html, /(<link rel="apple-touch-icon"\s+href=")[^"]*(")/, attr(site.mark), 'apple-touch-icon', route)
+  }
   html = setTag(html, /(<meta property="og:site_name"\s+content=")[^"]*(")/, attr(m.siteName), 'og:site_name', route)
   for (const [key, value] of [['og:url', m.canonical], ['og:title', m.title], ['og:description', m.description], ['og:image', m.image]]) {
     html = setTag(html, new RegExp(`(<meta property="${key}"\\s+content=")[^"]*(")`), attr(value), key, route)

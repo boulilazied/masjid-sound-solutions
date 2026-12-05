@@ -90,7 +90,10 @@ export default function Layout({ children }) {
             {site.logo ? (
               <img src={site.logo} alt={`${site.brandName} logo`} width='214' height='136' className='brand-logo brand-logo-wide' />
             ) : (
-              <span className='brand-wordmark'><strong>AZ</strong><em>Smart Touch</em></span>
+              <span className='brand-lockup' aria-label={site.brandName}>
+                {site.mark && <img src={site.mark} alt='' width='64' height='34' className='brand-mark' />}
+                <em>Smart Touch</em>
+              </span>
             )}
           </Link>
 
@@ -168,7 +171,10 @@ export default function Layout({ children }) {
         <div className='container footer-grid'>
           <div>
             {smart ? (
-              <span className='brand-wordmark brand-wordmark-footer'><strong>AZ</strong><em>Smart Touch</em></span>
+              <span className='brand-lockup brand-lockup-footer' aria-label={site.brandName}>
+                {site.mark && <img src={site.mark} alt='' width='64' height='34' className='brand-mark' />}
+                <em>Smart Touch</em>
+              </span>
             ) : (
               <img src='/logo-az-footer.webp' alt='AZ Audio Solutions logo' width='460' height='307' loading='lazy' className='footer-logo' />
             )}
