@@ -38,6 +38,10 @@ for (const site of Object.values(SITES)) {
     }
   }
 
+  const shell = read(site.id, 'spa.html')
+  if (!/<meta name="robots" content="noindex/.test(shell)) fail(`${site.id}/spa.html: must be noindex`)
+  if (!shell.includes(`<title>Page Not Found — ${site.brandName}</title>`)) fail(`${site.id}/spa.html: title must be this site's not-found title`)
+  if (!shell.includes(`<link rel="canonical" href="${site.origin}/"`)) fail(`${site.id}/spa.html: canonical must be this site's home`)
   if (!read(site.id, 'robots.txt').includes(`${site.origin}/sitemap.xml`)) fail(`${site.id}: robots.txt sitemap line`)
   for (const m of read(site.id, 'sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     if (!m[1].startsWith(site.origin)) fail(`${site.id}: sitemap URL ${m[1]}`)

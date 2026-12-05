@@ -87,9 +87,14 @@ for (const site of Object.values(SITES)) {
   fs.rmSync(dir, { recursive: true, force: true })
   fs.mkdirSync(dir, { recursive: true })
 
-  // Unknown paths fall through to this empty shell (vercel.json catch-all), so they never carry
-  // another page's content; the client renders NotFound and sets noindex.
-  fs.writeFileSync(path.join(dir, 'spa.html'), template.replace('<html lang="en">', `<html lang="en" data-site="${site.id}">`))
+  // Unknown paths (including pages that belong to the other site) fall through to this shell
+  // (vercel.json catch-all). It is the site's prerendered "Page not found" with noindex metadata,
+  // so crawlers that do not run JavaScript never see another site's title or an indexable canonical.
+  const notFound = pageHtml(site, '/__not-found__').replace(
+    /(<link rel="canonical" href=")[^"]*(")/,
+    (_, open, close) => `${open}${site.origin}/${close}`,
+  )
+  fs.writeFileSync(path.join(dir, 'spa.html'), notFound)
 
   for (const route of site.routes) {
     const file = route === '/' ? 'index.html' : `${route.slice(1)}.html`
